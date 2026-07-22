@@ -18,6 +18,7 @@
 - **泛化词与碎片词并存**：`hat` + `white headwear` 其实是同一顶帽子 → 归一成 `white hat`；`skirt` + `bikini skirt` → `pink skirt`。
 - **无色服装词**：参考图里明明能确认颜色，标签却只有 `jacket`、`boots` → 替换成 `black jacket`、`black boots`（即使数据集里从未出现过这个带色标签）。
 - **发型碎片**：`twintails`、`twin braids`、`low twintails` 混着出现 → 只留视觉确认的那个最具体形态。
+- **发色被泛化词吞掉**：`white hair → colored hair / multicolored hair` 这类替换一律禁止——具体发色是头发块的锚点；`multicolored hair` 等结构词只在参考图确认两种以上发色时保留，且必须与具体颜色词并存。
 - **精简模式下的非核心细节**：`bangs`、`hair between eyes`、`ahoge`、`mole under eye`、蕾丝/格纹/材质词……按 sparse/full 两档规则删或留。
 - **误删保护**：触发词、动作、姿势、表情、场景、构图、画质、普通物件一律受保护——AI 不允许删，只有人工复核可以覆盖。
 - **多人图污染**：另一个角色的发色、`2girls`/`multiple girls` 这类主体数词保留在数据集里，但不进入锁定角色的 prompt。

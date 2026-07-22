@@ -18,6 +18,7 @@ The usual dirty data when cleaning a character LoRA dataset:
 - **Generic + fragment duplicates**: `hat` + `white headwear` are the same hat → normalize to `white hat`; `skirt` + `bikini skirt` → `pink skirt`.
 - **Color-less garment tags**: the reference clearly shows the color but the tag is bare `jacket` / `boots` → replace with `black jacket` / `black boots`, even when that colored tag never existed in the inventory.
 - **Hairstyle fragments**: `twintails`, `twin braids`, `low twintails` all present → keep only the visually confirmed, most specific form.
+- **Hair colors swallowed by generic terms**: replacements like `white hair → colored hair / multicolored hair` are forbidden — the concrete color anchors the hair block; structure terms such as `multicolored hair` are kept only when the reference confirms two or more distinct hair colors, always alongside the concrete color tags.
 - **Non-core detail in sparse mode**: `bangs`, `hair between eyes`, `ahoge`, `mole under eye`, frills/plaid/material tags — deleted or kept according to sparse/full rules.
 - **Deletion protection**: trigger words, actions, poses, expressions, scenes, composition, quality and ordinary objects are protected — the AI may never delete them; only a human reviewer can override.
 - **Multi-person contamination**: another character's hair color and subject-count tags (`2girls`, `multiple girls`) stay in the dataset files but never enter the locked character's prompt.
